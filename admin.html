@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración — Lumen Mates</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#FAF7F2',
+            arena: '#F3EDE3',
+            borde: '#E8E1D7',
+            calabaza: '#7B563A',
+            cuero: '#9C724E',
+            bosque: '#2B3D2F',
+            bosqueOscuro: '#213024',
+            carbon: '#1F1D1A',
+            grisSuave: '#6E685F',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { background-color: #FAF7F2; color: #1F1D1A; font-family: 'Inter', sans-serif; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #D5CBBF; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9C724E; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .drop-active { outline: 2px dashed #7B563A; outline-offset: -2px; background-color: #F3EDE3; }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+  <div id="admin-app" class="hidden flex-1 flex flex-col">
+  <header class="sticky top-0 z-40 bg-crema/95 backdrop-blur-md border-b border-borde/80">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-calabaza">Lumen Mates · Bella Vista</span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-carbon uppercase tracking-[0.06em] leading-tight">Panel de Administración</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="index.html" class="inline-flex items-center gap-1.5 bg-bosque hover:bg-bosqueOscuro text-crema px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          Ver catálogo
+        </a>
+        <button onclick="exportJSON()" class="inline-flex items-center gap-1.5 bg-white hover:bg-arena border border-borde text-carbon px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 3v12m0 0l-4-4m4 4l4-4" /></svg>
+          Exportar JSON
+        </button>
+        <label class="inline-flex items-center gap-1.5 bg-white hover:bg-arena border border-borde text-carbon px-4 py-2 rounded-full text-xs sm:text-sm font-medium cursor-pointer transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 15V3m0 0L8 7m4-4l4 4" /></svg>
+          Importar JSON
+          <input type="file" accept="application/json,.json" class="hidden" onchange="importJSON(this.files[0]); this.value=''" />
+        </label>
+        <button onclick="restoreDefaults()" class="inline-flex items-center gap-1.5 bg-white hover:bg-red-50 border border-borde hover:border-red-200 text-grisSuave hover:text-red-700 px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors">
+          Restaurar original
+        </button>
+        <button onclick="logoutAdmin()" class="inline-flex items-center gap-1.5 bg-arena hover:bg-borde text-carbon px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors">
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5">
+    <div class="bg-white border border-borde rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm mb-5">
+      <div class="flex items-start gap-3">
+        <div class="w-8 h-8 shrink-0 rounded-full bg-arena text-calabaza flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </div>
+        <p class="text-xs sm:text-sm text-grisSuave leading-relaxed">
+          Los productos arrancan sin fotos: subí la principal y las adicionales desde este panel. Todo se guarda en <strong class="text-carbon font-medium">este navegador</strong> y aparece en <strong class="text-carbon font-medium">index.html</strong>. Exportá un JSON para respaldar el catálogo y las imágenes.
+        </p>
+      </div>
+      <span id="storage-usage" class="shrink-0 text-[11px] font-medium text-grisSuave bg-arena px-3 py-1.5 rounded-full self-start sm:self-center"></span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr] xl:grid-cols-[380px_1fr] gap-5 items-start">
+      <!-- Lista de productos -->
+      <aside class="bg-white border border-borde rounded-2xl shadow-sm overflow-hidden lg:sticky lg:top-[112px]">
+        <div class="p-4 border-b border-borde space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-serif text-xl font-semibold text-carbon">Productos <span id="product-count" class="text-sm text-grisSuave font-sans font-normal"></span></h2>
+            <button onclick="newProduct()" class="inline-flex items-center gap-1 bg-bosque hover:bg-bosqueOscuro text-crema px-3 py-1.5 rounded-full text-xs font-medium transition-all active:scale-95">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+              Nuevo
+            </button>
+          </div>
+          <div class="relative">
+            <svg class="w-4 h-4 text-grisSuave absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg>
+            <input id="list-search" type="text" placeholder="Buscar producto..." oninput="renderList()" class="w-full pl-9 pr-3 py-2 bg-crema/60 border border-borde rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-calabaza/30" />
+          </div>
+        </div>
+        <div id="product-list" class="max-h-[65vh] overflow-y-auto divide-y divide-borde/70"></div>
+      </aside>
+
+      <!-- Editor -->
+      <section id="editor-panel" class="bg-white border border-borde rounded-2xl shadow-sm p-5 sm:p-7"></section>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] bg-carbon text-crema px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+    <span id="toast-message"></span>
+  </div>
+  </div>
+
+  <!-- Pantalla de acceso -->
+  <div id="login-screen" class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-md bg-white border border-borde rounded-2xl shadow-sm p-7 sm:p-9">
+      <div class="text-center mb-7">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full border-2 border-carbon flex items-center justify-center font-serif text-2xl font-semibold text-carbon">LM</div>
+        <span class="text-[10px] font-semibold uppercase tracking-[0.24em] text-calabaza">Lumen Mates · Bella Vista</span>
+        <h2 class="font-serif text-3xl font-semibold text-carbon uppercase tracking-[0.06em] mt-1">Acceso Admin</h2>
+        <p class="text-xs text-grisSuave mt-2">Ingresá tus credenciales para gestionar el catálogo.</p>
+      </div>
+      <form id="login-form" onsubmit="loginAdmin(event)" class="space-y-4">
+        <div>
+          <label for="login-user" class="block text-xs font-medium text-carbon mb-1.5">Usuario</label>
+          <input id="login-user" type="text" autocomplete="username" required placeholder="Tu usuario" class="w-full px-3.5 py-2.5 bg-crema/60 border border-borde rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-calabaza/30" />
+        </div>
+        <div>
+          <label for="login-pass" class="block text-xs font-medium text-carbon mb-1.5">Contraseña</label>
+          <div class="relative">
+            <input id="login-pass" type="password" autocomplete="current-password" required placeholder="Tu contraseña" class="w-full px-3.5 py-2.5 pr-11 bg-crema/60 border border-borde rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-calabaza/30" />
+            <button type="button" onclick="togglePassVisibility()" aria-label="Mostrar u ocultar contraseña" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-grisSuave hover:text-carbon">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+            </button>
+          </div>
+        </div>
+        <p id="login-error" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+        <button type="submit" class="w-full bg-bosque hover:bg-bosqueOscuro text-crema py-3 rounded-xl text-sm font-medium transition-all active:scale-[0.98]">Ingresar</button>
+      </form>
+      <a href="index.html" class="block text-center text-xs text-grisSuave hover:text-calabaza mt-5 transition-colors">Volver al catálogo</a>
+    </div>
+  </div>
+
+  <script src="catalog-data.js"></script>
+  <script>
+    let products = [];
+    let editingId = null;
+    let draft = null;
+    let toastTimer;
+
+    function formatPrice(amount) {
+      return "$ " + Number(amount || 0).toLocaleString("es-AR");
+    }
+
+    function escapeHTML(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg, isError) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      el.classList.toggle("bg-red-700", !!isError);
+      el.classList.toggle("bg-carbon", !isError);
+      el.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+      }, 3200);
+    }
+
+    function updateUsage() {
+      const u = LumenStore.usage();
+      document.getElementById("storage-usage").textContent = `Datos guardados: ${u.kb >= 1024 ? u.mb + " MB" : u.kb + " KB"}`;
+    }
+
+    function nextId() {
+      return products.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0) + 1;
+    }
+
+    function blankProduct() {
+      return {
+        id: nextId(),
+        name: "",
+        subtitle: "",
+        category: EDITABLE_CATEGORIES[0],
+        price: 0,
+        image: "",
+        gallery: [],
+        description: "",
+        useVariants: false,
+        variants: [],
+      };
+    }
+
+    function renderList() {
+      const q = (document.getElementById("list-search").value || "").trim().toLowerCase();
+      const list = products.filter((p) =>
+        !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)
+      );
+      document.getElementById("product-count").textContent = `(${products.length})`;
+      document.getElementById("product-list").innerHTML = list.length
+        ? list
+            .map((p) => {
+              const active = p.id === editingId;
+              const totalFotos = 1 + (p.gallery || []).length;
+              return `
+                <div
+                  role="button"
+                  tabindex="0"
+                  onclick="selectProduct(${p.id})"
+                  onkeydown="if (event.key === 'Enter') selectProduct(${p.id})"
+                  class="px-4 py-3 flex items-center gap-3 cursor-pointer transition-colors ${
+                    active ? "bg-arena/80 border-l-4 border-calabaza" : "hover:bg-crema border-l-4 border-transparent"
+                  }"
+                >
+                  <div class="w-12 h-12 rounded-xl bg-arena border border-borde overflow-hidden shrink-0 flex items-center justify-center">
+                    ${
+                      p.image
+                        ? `<img src="${escapeHTML(p.image)}" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover" />`
+                        : `<span class="text-[10px] text-grisSuave">Sin foto</span>`
+                    }
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <p class="text-xs font-medium text-carbon truncate" title="${escapeHTML(p.name)}">${escapeHTML(p.name)}</p>
+                    <p class="text-[11px] text-grisSuave mt-0.5">${escapeHTML(p.category)} · ${formatPrice(p.price)}</p>
+                    <p class="text-[10px] text-calabaza mt-0.5">${totalFotos} ${totalFotos === 1 ? "foto" : "fotos"}${p.variants ? " · " + p.variants.length + " variantes" : ""}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); deleteProduct(${p.id})"
+                    aria-label="Eliminar ${escapeHTML(p.name)}"
+                    class="p-1.5 text-grisSuave/60 hover:text-red-600 rounded-lg hover:bg-red-50 transition-colors shrink-0"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M4 7h16M9 7V4h6v3" /></svg>
+                  </button>
+                </div>
+              `;
+            })
+            .join("")
+        : `<p class="p-6 text-center text-xs text-grisSuave">No se encontraron productos.</p>`;
+    }
+
+    function selectProduct(id) {
+      const found = products.find((p) => p.id === id);
+      if (!found) return;
+      editingId = id;
+      draft = {
+        ...JSON.parse(JSON.stringify(found)),
+        gallery: found.gallery ? [...found.gallery] : [],
+        useVariants: !!(found.variants && found.variants.length),
+        variants: found.variants ? JSON.parse(JSON.stringify(found.variants)) : [],
+      };
+      renderList();
+      renderEditor();
+    }
+
+    function newProduct() {
+      editingId = null;
+      draft = blankProduct();
+      renderList();
+      renderEditor();
+      document.getElementById("field-name").focus();
+    }
+
+    function updateDraft(field, value) {
+      draft[field] = value;
+    }
+
+    function renderEditor() {
+      const isNew = editingId === null;
+      document.getElementById("editor-panel").innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-borde mb-6">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-calabaza font-semibold">${isNew ? "Alta de producto" : `Producto #${editingId}`}</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-carbon">${isNew ? "Nuevo producto" : escapeHTML(draft.name || "Sin nombre")}</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            ${!isNew ? `<button onclick="duplicateProduct()" class="px-3.5 py-2 rounded-xl border border-borde text-xs font-medium text-carbon hover:bg-arena transition-colors">Duplicar</button>` : ""}
+            <button onclick="saveProduct()" class="inline-flex items-center gap-2 bg-bosque hover:bg-bosqueOscuro text-crema px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium shadow-sm active:scale-[0.98] transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+              Guardar cambios
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="md:col-span-2">
+            <label class="block text-xs font-medium text-carbon mb-1.5">Nombre del producto *</label>
+            <input id="field-name" type="text" value="${escapeHTML(draft.name)}" oninput="updateDraft('name', this.value)" placeholder="Ej: Mate Imperial Algarrobo" class="w-full px-3.5 py-2.5 bg-crema/60 border border-borde rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-calabaza/30" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-carbon mb-1.5">Subtítulo / detalle</label>
+            <input type="text" value="${escapeHTML(draft.subtitle)}" oninput="updateDraft('subtitle', this.value)" placeholder="Ej: Base de cuero crudo" class="w-full px-3.5 py-2.5 bg-crema/60 border border-borde rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-calabaza/30" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-carbon mb-1.5">Categoría *</label>
+            <select onchange="updateDraft('category', this.value)" class="w-full px-3.5 py-2.5 bg-crema/60 border border-borde rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-calabaza/30">
+              ${EDITABLE_CATEGORIES.map((c) => `<option value="${escapeHTML(c)}" ${c === draft.category ? "selected" : ""}>${escapeHTML(c)}</option>`).join("")}
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-carbon mb-1.5">Precio (ARS) *</label>
+            <input type="number" min="0" step="100" value="${Number(draft.price) || 0}" oninput="updateDraft('price', this.value)" class="w-full px-3.5 py-2.5 bg-crema/60 border border-borde rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-calabaza/30" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label class="block text-xs font-medium text-carbon mb-1.5">Descripción (se muestra en el modal del producto)</label>
+            <textarea rows="3" oninput="updateDraft('description', this.value)" placeholder="Contá los materiales, medidas o detalles del producto..." class="w-full px-3.5 py-2.5 bg-crema/60 border border-borde rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-calabaza/30 resize-y">${escapeHTML(draft.description)}</textarea>
+          </div>
+        </div>
+
+        <!-- Foto principal -->
+        <div class="mt-7 pt-6 border-t border-borde">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-carbon">Foto principal</h3>
+              <p class="text-[11px] text-grisSuave">Es la imagen que se ve en la tarjeta del catálogo.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 bg-bosque hover:bg-bosqueOscuro text-crema px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 15V3m0 0L8 7m4-4l4 4" /></svg>
+                Subir foto
+                <input type="file" accept="image/*" class="hidden" onchange="handleFiles(this.files, {type:'main'}); this.value=''" />
+              </label>
+              ${draft.image ? `<button type="button" onclick="setMainPhoto('')" class="text-xs text-grisSuave hover:text-red-600 px-2">Quitar</button>` : ""}
+            </div>
+          </div>
+          <div id="main-photo-box"></div>
+        </div>
+
+        <!-- Fotos adicionales -->
+        <div class="mt-7 pt-6 border-t border-borde">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-carbon">Fotos adicionales</h3>
+              <p class="text-[11px] text-grisSuave">Se muestran en el modal junto a la foto principal. Podés ordenarlas y quitarlas.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 bg-bosque hover:bg-bosqueOscuro text-crema px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer transition-colors">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+                Subir fotos
+                <input type="file" accept="image/*" multiple class="hidden" onchange="handleFiles(this.files, {type:'gallery'}); this.value=''" />
+              </label>
+            </div>
+          </div>
+          <div id="gallery-box"></div>
+        </div>
+
+        <!-- Variantes -->
+        <div class="mt-7 pt-6 border-t border-borde">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" ${draft.useVariants ? "checked" : ""} onchange="toggleVariants(this.checked)" class="w-4 h-4 accent-[#2B3D2F] rounded" />
+            <span class="font-serif text-xl font-semibold text-carbon">Este producto tiene variantes de color</span>
+          </label>
+          <p class="text-[11px] text-grisSuave mt-1 ml-6">Cada variante puede tener su propia foto principal y galería (ej: Termo negro / Termo acero).</p>
+          <div id="variants-box" class="mt-4"></div>
+        </div>
+
+        <div class="mt-8 pt-5 border-t border-borde flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="deleteProduct(editingId)" class="text-xs font-medium text-grisSuave hover:text-red-600 transition-colors">Eliminar producto</button>
+          <div class="flex items-center gap-2">
+            ${!isNew ? `<button type="button" onclick="selectProduct(editingId)" class="px-4 py-2 rounded-xl border border-borde text-xs font-medium text-grisSuave hover:text-carbon hover:bg-arena">Descartar cambios</button>` : ""}
+            <button type="button" onclick="saveProduct()" class="bg-bosque hover:bg-bosqueOscuro text-crema px-6 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all active:scale-[0.98]">Guardar cambios</button>
+          </div>
+        </div>
+      `;
+      renderMainPhoto();
+      renderGallery();
+      renderVariants();
+    }
+
+    function renderMainPhoto() {
+      const box = document.getElementById("main-photo-box");
+      if (!box) return;
+      box.innerHTML = `
+        <div id="main-dropzone" class="relative rounded-2xl border-2 border-dashed border-borde bg-arena/50 h-60 sm:h-72 flex items-center justify-center overflow-hidden transition-colors">
+          ${
+            draft.image
+              ? `<img src="${escapeHTML(draft.image)}" alt="Foto principal" onerror="this.style.display='none'" class="w-full h-full object-contain p-3" />`
+              : `<div class="text-center px-4">
+                   <svg class="w-10 h-10 mx-auto text-calabaza/60 mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                   <p class="text-xs text-grisSuave">Arrastrá una imagen acá o usá los botones de arriba</p>
+                 </div>`
+          }
+          <span class="absolute bottom-3 left-3 bg-white/90 border border-borde text-[10px] text-grisSuave px-2.5 py-1 rounded-full">Arrastrar y soltar también funciona</span>
+        </div>
+      `;
+      const dz = document.getElementById("main-dropzone");
+      ["dragenter", "dragover"].forEach((ev) =>
+        dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("drop-active"); })
+      );
+      ["dragleave", "drop"].forEach((ev) =>
+        dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("drop-active"); })
+      );
+      dz.addEventListener("drop", (e) => handleFiles(e.dataTransfer.files, { type: "main" }));
+    }
+
+    function renderGallery() {
+      const box = document.getElementById("gallery-box");
+      if (!box) return;
+      if (!draft.gallery.length) {
+        box.innerHTML = `<div class="rounded-2xl border border-dashed border-borde bg-crema/60 p-6 text-center text-xs text-grisSuave">Todavía no agregaste fotos adicionales.</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="flex flex-wrap gap-3">
+          ${draft.gallery
+            .map(
+              (src, i) => `
+                <div class="w-28 sm:w-32 group relative">
+                  <div class="h-28 sm:h-32 rounded-xl border border-borde bg-arena overflow-hidden">
+                    <img src="${escapeHTML(src)}" alt="Foto ${i + 1}" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+                  </div>
+                  <span class="absolute top-1.5 left-1.5 bg-white/90 border border-borde text-[10px] font-medium text-carbon px-1.5 py-0.5 rounded">${i + 1}</span>
+                  <div class="absolute top-1.5 right-1.5 flex gap-1">
+                    <button type="button" onclick="moveGallery(${i}, -1)" aria-label="Mover antes" class="w-6 h-6 rounded-full bg-white/95 border border-borde text-carbon hover:bg-arena flex items-center justify-center text-xs">‹</button>
+                    <button type="button" onclick="moveGallery(${i}, 1)" aria-label="Mover después" class="w-6 h-6 rounded-full bg-white/95 border border-borde text-carbon hover:bg-arena flex items-center justify-center text-xs">›</button>
+                    <button type="button" onclick="removeGallery(${i})" aria-label="Quitar foto" class="w-6 h-6 rounded-full bg-white/95 border border-borde text-red-600 hover:bg-red-50 flex items-center justify-center text-xs">×</button>
+                  </div>
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function setMainPhoto(src) {
+      draft.image = src;
+      renderMainPhoto();
+    }
+
+    function addToGallery(src) {
+      if (!src || draft.gallery.includes(src) || src === draft.image) return;
+      draft.gallery.push(src);
+      renderGallery();
+    }
+
+    function removeGallery(i) {
+      draft.gallery.splice(i, 1);
+      renderGallery();
+    }
+
+    function moveGallery(i, delta) {
+      const j = i + delta;
+      if (j < 0 || j >= draft.gallery.length) return;
+      [draft.gallery[i], draft.gallery[j]] = [draft.gallery[j], draft.gallery[i]];
+      renderGallery();
+    }
+
+    function toggleVariants(checked) {
+      draft.useVariants = checked;
+      if (checked && !draft.variants.length) {
+        draft.variants.push({ id: "var-1", label: "", shortLabel: "", color: "#1F1D1A", image: "", gallery: [] });
+      }
+      renderVariants();
+    }
+
+    function updateVariant(i, field, value) {
+      if (!draft.variants[i]) return;
+      draft.variants[i][field] = value;
+    }
+
+    function addVariant() {
+      const n = draft.variants.length + 1;
+      draft.variants.push({ id: "var-" + n, label: "", shortLabel: "", color: "#7B563A", image: "", gallery: [] });
+      renderVariants();
+    }
+
+    function removeVariant(i) {
+      draft.variants.splice(i, 1);
+      renderVariants();
+    }
+
+    function renderVariants() {
+      const box = document.getElementById("variants-box");
+      if (!box) return;
+      if (!draft.useVariants) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `
+        <div class="space-y-4">
+          ${draft.variants
+            .map(
+              (v, i) => `
+                <div class="rounded-2xl border border-borde bg-crema/50 p-4">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-semibold text-calabaza uppercase tracking-wider">Variante ${i + 1}</span>
+                    <button type="button" onclick="removeVariant(${i})" class="text-xs text-grisSuave hover:text-red-600">Quitar variante</button>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-medium text-grisSuave mb-1">Etiqueta completa</label>
+                      <input type="text" value="${escapeHTML(v.label)}" oninput="updateVariant(${i},'label',this.value)" placeholder="Negro mate (pico rojo)" class="w-full px-3 py-2 bg-white border border-borde rounded-xl text-xs" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-medium text-grisSuave mb-1">Etiqueta corta</label>
+                      <input type="text" value="${escapeHTML(v.shortLabel)}" oninput="updateVariant(${i},'shortLabel',this.value)" placeholder="Negro mate" class="w-full px-3 py-2 bg-white border border-borde rounded-xl text-xs" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-medium text-grisSuave mb-1">Color</label>
+                      <div class="flex items-center gap-2">
+                        <input type="color" value="${escapeHTML(v.color || "#1F1D1A")}" oninput="updateVariant(${i},'color',this.value)" class="w-10 h-9 p-0.5 bg-white border border-borde rounded-lg cursor-pointer" />
+                        <input type="text" value="${escapeHTML(v.color || "#1F1D1A")}" oninput="updateVariant(${i},'color',this.value)" class="w-full px-3 py-2 bg-white border border-borde rounded-xl text-xs" />
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-4 flex flex-wrap items-center gap-3">
+                    <div class="w-20 h-20 rounded-xl border border-borde bg-arena overflow-hidden shrink-0 flex items-center justify-center">
+                      ${v.image ? `<img src="${escapeHTML(v.image)}" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover" />` : `<span class="text-[10px] text-grisSuave text-center px-1">Sin foto</span>`}
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                      <label class="inline-flex items-center bg-bosque hover:bg-bosqueOscuro text-crema px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer">
+                        Subir foto
+                        <input type="file" accept="image/*" class="hidden" onchange="handleFiles(this.files, {type:'variant-image', index:${i}}); this.value=''" />
+                      </label>
+                      <label class="inline-flex items-center bg-white hover:bg-arena border border-borde text-carbon px-3 py-1.5 rounded-lg text-[11px] font-medium cursor-pointer">
+                        + Subir galería
+                        <input type="file" accept="image/*" multiple class="hidden" onchange="handleFiles(this.files, {type:'variant-gallery', index:${i}}); this.value=''" />
+                      </label>
+                    </div>
+                  </div>
+                  ${
+                    v.gallery && v.gallery.length
+                      ? `<div class="mt-3 flex flex-wrap gap-2">
+                          ${v.gallery
+                            .map(
+                              (src, gi) => `
+                                <div class="relative w-14 h-14 rounded-lg border border-borde bg-arena overflow-hidden">
+                                  <img src="${escapeHTML(src)}" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+                                  <button type="button" onclick="removeVariantGallery(${i}, ${gi})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-white/95 text-red-600 text-xs leading-none flex items-center justify-center">×</button>
+                                </div>
+                              `
+                            )
+                            .join("")}
+                        </div>`
+                      : ""
+                  }
+                </div>
+              `
+            )
+            .join("")}
+          <button type="button" onclick="addVariant()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-dashed border-calabaza/50 text-xs font-medium text-calabaza hover:bg-arena transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+            Agregar variante
+          </button>
+        </div>
+      `;
+    }
+
+    function removeVariantGallery(i, gi) {
+      if (draft.variants[i]) draft.variants[i].gallery.splice(gi, 1);
+      renderVariants();
+    }
+
+    async function handleFiles(fileList, target) {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
+      if (!files.length) return;
+      showToast(`Procesando ${files.length} ${files.length === 1 ? "imagen" : "imágenes"}...`);
+      try {
+        for (const file of files) {
+          const dataUrl = await LumenStore.compressImage(file, 1200, 0.8);
+          applyImage(dataUrl, target);
+        }
+        showToast("Imágenes listas. No olvides guardar los cambios.");
+      } catch (e) {
+        showToast(e.message || "No se pudo procesar la imagen", true);
+      }
+    }
+
+    function applyImage(src, target) {
+      if (target.type === "main") {
+        draft.image = src;
+        renderMainPhoto();
+      } else if (target.type === "gallery") {
+        addToGallery(src);
+      } else if (target.type === "variant-image" && draft.variants[target.index]) {
+        draft.variants[target.index].image = src;
+        renderVariants();
+      } else if (target.type === "variant-gallery" && draft.variants[target.index]) {
+        const g = draft.variants[target.index].gallery;
+        if (!g.includes(src)) g.push(src);
+        renderVariants();
+      }
+    }
+
+    function cleanProduct() {
+      const name = String(draft.name || "").trim();
+      if (!name) {
+        showToast("El nombre del producto es obligatorio", true);
+        document.getElementById("field-name")?.focus();
+        return null;
+      }
+      const price = Number(draft.price);
+      if (!Number.isFinite(price) || price < 0) {
+        showToast("Ingresá un precio válido", true);
+        return null;
+      }
+      const gallery = [...new Set((draft.gallery || []).filter((s) => s && s !== draft.image))];
+      const result = {
+        id: Number(draft.id) || nextId(),
+        name,
+        subtitle: String(draft.subtitle || "").trim(),
+        category: draft.category,
+        price,
+        image: draft.image || "",
+        gallery,
+        description: String(draft.description || "").trim(),
+      };
+      if (draft.useVariants && draft.variants.length) {
+        result.variants = draft.variants.map((v, i) => ({
+          id: v.id || "var-" + (i + 1),
+          label: String(v.label || "").trim() || `Variante ${i + 1}`,
+          shortLabel: String(v.shortLabel || v.label || "").trim() || `Variante ${i + 1}`,
+          color: v.color || "#1F1D1A",
+          image: v.image || "",
+          gallery: [...new Set((v.gallery || []).filter((s) => s && s !== v.image))],
+        }));
+        if (!result.image && result.variants[0].image) result.image = result.variants[0].image;
+      }
+      return result;
+    }
+
+    function saveProduct() {
+      const cleaned = cleanProduct();
+      if (!cleaned) return;
+      const existingIdx = products.findIndex((p) => p.id === cleaned.id);
+      const updated = [...products];
+      if (existingIdx >= 0) updated[existingIdx] = cleaned;
+      else updated.push(cleaned);
+      const res = LumenStore.save(updated);
+      if (!res.ok) {
+        showToast(res.error, true);
+        return;
+      }
+      products = LumenStore.load();
+      editingId = cleaned.id;
+      selectProduct(cleaned.id);
+      updateUsage();
+      showToast("Producto guardado. Ya se ve en el catálogo.");
+    }
+
+    function duplicateProduct() {
+      const copy = JSON.parse(JSON.stringify(draft));
+      delete copy.useVariants;
+      copy.id = nextId();
+      copy.name = copy.name + " (copia)";
+      const res = LumenStore.save([...products, copy]);
+      if (!res.ok) return showToast(res.error, true);
+      products = LumenStore.load();
+      selectProduct(copy.id);
+      updateUsage();
+      showToast("Producto duplicado");
+    }
+
+    function deleteProduct(id) {
+      const p = products.find((x) => x.id === id);
+      if (!p) return;
+      if (!confirm(`¿Eliminar "${p.name}" del catálogo?`)) return;
+      const next = products.filter((x) => x.id !== id);
+      const res = LumenStore.save(next);
+      if (!res.ok) return showToast(res.error, true);
+      products = LumenStore.load();
+      updateUsage();
+      if (editingId === id) {
+        if (products.length) selectProduct(products[0].id);
+        else newProduct();
+      } else {
+        renderList();
+      }
+      showToast("Producto eliminado");
+    }
+
+    function exportJSON() {
+      const data = JSON.stringify(LumenStore.load(), null, 2);
+      const blob = new Blob([data], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "lumen-mates-catalogo-" + new Date().toISOString().slice(0, 10) + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Copia JSON descargada");
+    }
+
+    function importJSON(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed) || !parsed.length || !parsed.every((p) => p && typeof p.name === "string")) {
+            throw new Error("El archivo no tiene un catálogo válido");
+          }
+          const res = LumenStore.save(parsed);
+          if (!res.ok) return showToast(res.error, true);
+          products = LumenStore.load();
+          updateUsage();
+          if (products.length) selectProduct(products[0].id);
+          else newProduct();
+          showToast(`Se importaron ${products.length} productos`);
+        } catch (e) {
+          showToast("Error al importar: " + e.message, true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function restoreDefaults() {
+      if (!confirm("¿Restaurar el catálogo original? Se perderán los cambios guardados en este navegador.")) return;
+      products = LumenStore.reset();
+      updateUsage();
+      selectProduct(products[0].id);
+      showToast("Catálogo original restaurado");
+    }
+
+    const ADMIN_USER = "luca";
+    const ADMIN_PASS = "cobian123";
+    const ADMIN_SESSION_KEY = "lumen_mates_admin_session";
+    let adminInitialized = false;
+
+    function isAdminLoggedIn() {
+      try {
+        return sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_USER;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function showAdminApp() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("admin-app").classList.remove("hidden");
+    }
+
+    function showLoginScreen() {
+      document.getElementById("admin-app").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      document.getElementById("login-pass").value = "";
+      document.getElementById("login-error").classList.add("hidden");
+    }
+
+    function togglePassVisibility() {
+      const input = document.getElementById("login-pass");
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    function loginAdmin(event) {
+      event.preventDefault();
+      const user = document.getElementById("login-user").value.trim();
+      const pass = document.getElementById("login-pass").value;
+      const err = document.getElementById("login-error");
+      if (user === ADMIN_USER && pass === ADMIN_PASS) {
+        try {
+          sessionStorage.setItem(ADMIN_SESSION_KEY, ADMIN_USER);
+        } catch (e) {}
+        err.classList.add("hidden");
+        showAdminApp();
+        initAdmin();
+      } else {
+        err.textContent = "Usuario o contraseña incorrectos.";
+        err.classList.remove("hidden");
+        document.getElementById("login-pass").select();
+      }
+    }
+
+    function logoutAdmin() {
+      try {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (e) {}
+      showLoginScreen();
+    }
+
+    function initAdmin() {
+      if (adminInitialized) return;
+      adminInitialized = true;
+      products = LumenStore.load();
+      updateUsage();
+      if (products.length) selectProduct(products[0].id);
+      else newProduct();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (isAdminLoggedIn()) {
+        showAdminApp();
+        initAdmin();
+      }
+    });
+  </script>
+</body>
+</html>

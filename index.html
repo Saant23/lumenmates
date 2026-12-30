@@ -557,6 +557,11 @@
        ========================================================= -->
   <script src="catalog-data.js"></script>
   <script>
+    if (typeof LumenStore === "undefined") {
+      document.write('<script src="../catalog-data.js"><\/script>');
+    }
+  </script>
+  <script>
     const WHATSAPP_NUMBER = "5491167688605";
 
     // Función que genera el Logo Circular SVG fiel a la estética de Lumen Mates

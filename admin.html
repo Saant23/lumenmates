@@ -147,8 +147,23 @@
     </div>
   </div>
 
+  <div id="boot-error" class="hidden max-w-xl mx-auto my-10 bg-red-50 border border-red-200 text-red-800 rounded-2xl p-6 text-sm leading-relaxed shadow-sm"></div>
+
   <script src="catalog-data.js"></script>
   <script>
+    if (typeof LumenStore === "undefined") {
+      document.write('<script src="../catalog-data.js"><\/script>');
+    }
+  </script>
+  <script>
+    if (typeof LumenStore === "undefined") {
+      const boot = document.getElementById("boot-error");
+      document.getElementById("login-screen").classList.add("hidden");
+      boot.classList.remove("hidden");
+      boot.innerHTML = "No se pudo cargar <strong>catalog-data.js</strong>. Subí los tres archivos (<code>index.html</code>, <code>admin.html</code> y <code>catalog-data.js</code>) a la misma carpeta de Vercel y abrí la URL sin barra final (por ejemplo <code>/admin</code>).";
+      throw new Error("catalog-data.js no disponible");
+    }
+
     let products = [];
     let editingId = null;
     let draft = null;
@@ -788,10 +803,16 @@
     function initAdmin() {
       if (adminInitialized) return;
       adminInitialized = true;
-      products = LumenStore.load();
-      updateUsage();
-      if (products.length) selectProduct(products[0].id);
-      else newProduct();
+      try {
+        products = LumenStore.load();
+        updateUsage();
+        if (products.length) selectProduct(products[0].id);
+        else newProduct();
+      } catch (e) {
+        const boot = document.getElementById("boot-error");
+        boot.classList.remove("hidden");
+        boot.textContent = "Error al cargar el catálogo: " + (e && e.message ? e.message : "desconocido");
+      }
     }
 
     window.addEventListener("DOMContentLoaded", () => {

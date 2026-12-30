@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumen Mates — Bella Vista | Catálogo Oficial</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Serif elegante) + Inter (Sans limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#FAF7F2',
+            arena: '#F3EDE3',
+            borde: '#E8E1D7',
+            calabaza: '#7B563A',
+            cuero: '#9C724E',
+            bosque: '#2B3D2F',
+            bosqueOscuro: '#213024',
+            carbon: '#1F1D1A',
+            grisSuave: '#6E685F',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1F1D1A;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Animaciones suaves */
+    .fade-in-up {
+      animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CBBF;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9C724E;
+    }
+
+    /* Ocultar scrollbar horizontal en chips móviles */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-calabaza/20 selection:text-carbon min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       NAVBAR SUPERIOR FIJA
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-crema/90 backdrop-blur-md border-b border-borde/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logo Circular + Nombre -->
+      <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 transition-transform duration-300 group-hover:scale-105" id="nav-logo-container"></div>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-[0.14em] text-carbon uppercase">Lumen Mates</span>
+          <span class="text-[10px] sm:text-[11px] tracking-[0.26em] text-grisSuave uppercase mt-1">Bella Vista</span>
+        </div>
+      </a>
+
+      <!-- Enlaces de navegación (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-grisSuave">
+        <a href="#catalogo" class="hover:text-bosque transition-colors relative py-1">Catálogo</a>
+        <a href="#como-pedir" class="hover:text-bosque transition-colors relative py-1">Cómo pedir</a>
+        <a href="#contacto" class="hover:text-bosque transition-colors relative py-1">Contacto</a>
+      </nav>
+
+      <!-- Botón Carrito -->
+      <button
+        id="open-cart-btn"
+        onclick="openCart()"
+        aria-label="Abrir carrito de pedido"
+        class="relative inline-flex items-center gap-2.5 bg-bosque hover:bg-bosqueOscuro text-crema px-4 py-2.5 sm:px-5 sm:py-2.5 rounded-full text-sm font-medium shadow-sm hover:shadow transition-all active:scale-95"
+      >
+        <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="hidden sm:inline">Mi pedido</span>
+        <span
+          id="cart-badge"
+          class="bg-crema text-bosque text-xs font-bold min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center transition-transform duration-200"
+        >0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section id="inicio" class="relative overflow-hidden border-b border-borde/70">
+      <!-- Decoración sutil de fondo -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cuero/5 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-bosque/5 blur-3xl"></div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center relative z-10 fade-in-up">
+        <!-- Emblema circular principal -->
+        <div class="mx-auto w-32 h-32 sm:w-40 sm:h-40 mb-6 sm:mb-8 drop-shadow-sm" id="hero-logo-container"></div>
+
+        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-calabaza mb-3">
+          Artesanales • Seleccionados • Bella Vista
+        </p>
+
+        <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-[0.06em] text-carbon uppercase mb-5 leading-tight">
+          Lumen Mates <span class="text-calabaza font-normal">—</span> Bella Vista
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-grisSuave leading-relaxed mb-9 font-light">
+          Mates artesanales de calabaza y algarrobo, termos, bombillas de alpaca y acero, yerbas y accesorios pensados para acompañar cada ronda.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+          <a
+            href="#catalogo"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-bosque hover:bg-bosqueOscuro text-crema px-8 py-3.5 rounded-full text-sm font-medium tracking-wide shadow-sm hover:shadow-md transition-all active:scale-95"
+          >
+            Ver catálogo completo
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a
+            href="#como-pedir"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-arena text-carbon border border-borde px-8 py-3.5 rounded-full text-sm font-medium tracking-wide transition-all"
+          >
+            Cómo hacer tu pedido
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN CATÁLOGO INTERACTIVO
+         ========================================================= -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      
+      <!-- Encabezado de la sección -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-calabaza">Colección 2026</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-carbon tracking-[0.04em] uppercase mt-1">
+            Catálogo de Productos
+          </h2>
+        </div>
+        <p id="results-count" class="text-sm text-grisSuave">
+          Mostrando 19 productos
+        </p>
+      </div>
+
+      <!-- Barra de herramientas: Buscador + Ordenamiento -->
+      <div class="bg-white border border-borde rounded-2xl p-3 sm:p-4 shadow-sm mb-6 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <!-- Buscador -->
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-grisSuave absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar mate, termo, bombilla, yerba..."
+            class="w-full pl-11 pr-10 py-2.5 bg-crema/60 border border-borde rounded-xl text-sm text-carbon placeholder:text-grisSuave/80 focus:outline-none focus:ring-2 focus:ring-calabaza/30 focus:border-calabaza transition-all"
+          />
+          <button
+            id="clear-search-btn"
+            onclick="clearSearch()"
+            aria-label="Limpiar búsqueda"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-grisSuave hover:text-carbon p-1"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Selector de orden -->
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="sort-select" class="text-xs font-medium text-grisSuave whitespace-nowrap hidden sm:inline">Ordenar por:</label>
+          <select
+            id="sort-select"
+            class="w-full md:w-auto px-3.5 py-2.5 bg-crema/60 border border-borde rounded-xl text-sm text-carbon focus:outline-none focus:ring-2 focus:ring-calabaza/30 focus:border-calabaza cursor-pointer"
+          >
+            <option value="featured">Destacados</option>
+            <option value="price-asc">Menor a mayor precio</option>
+            <option value="price-desc">Mayor a menor precio</option>
+            <option value="name-asc">Nombre A - Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Chips / Pestañas de categorías -->
+      <div
+        id="category-chips"
+        class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8"
+        role="tablist"
+        aria-label="Filtrar por categoría"
+      >
+        <!-- Se renderizan dinámicamente con JS -->
+      </div>
+
+      <!-- Grilla de productos -->
+      <div
+        id="products-grid"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6"
+      >
+        <!-- Tarjetas generadas dinámicamente -->
+      </div>
+
+      <!-- Estado vacío (sin resultados) -->
+      <div id="empty-state" class="hidden text-center py-16 px-4 bg-white border border-borde rounded-2xl">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-arena flex items-center justify-center text-calabaza">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+        <h3 class="font-serif text-2xl font-semibold text-carbon mb-1">No encontramos productos</h3>
+        <p class="text-sm text-grisSuave mb-5">Probá buscando con otra palabra o seleccionando otra categoría.</p>
+        <button
+          onclick="resetFilters()"
+          class="inline-flex items-center gap-2 bg-bosque text-crema px-5 py-2.5 rounded-full text-sm font-medium hover:bg-bosqueOscuro transition-colors"
+        >
+          Ver todos los productos
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN CÓMO PEDIR
+         ========================================================= -->
+    <section id="como-pedir" class="bg-arena/60 border-t border-b border-borde/80 py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-semibold uppercase tracking-[0.24em] text-calabaza">Simple y rápido</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-carbon uppercase tracking-[0.05em] mt-1 mb-3">
+            Cómo hacer tu pedido
+          </h2>
+          <p class="text-sm sm:text-base text-grisSuave">
+            Elegí tus favoritos desde el catálogo y coordinamos la entrega en Bella Vista y alrededores directamente por WhatsApp.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Paso 1 -->
+          <div class="bg-white border border-borde rounded-2xl p-7 text-center shadow-sm">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-bosque text-crema font-serif text-xl font-semibold flex items-center justify-center">
+              1
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-carbon mb-2">Elegí tus productos</h3>
+            <p class="text-sm text-grisSuave leading-relaxed">
+              Explorá nuestras categorías de mates, termos, bombillas, yerbas y accesorios.
+            </p>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="bg-white border border-borde rounded-2xl p-7 text-center shadow-sm">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-calabaza text-crema font-serif text-xl font-semibold flex items-center justify-center">
+              2
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-carbon mb-2">Armá tu pedido</h3>
+            <p class="text-sm text-grisSuave leading-relaxed">
+              Sumá los artículos que quieras con el botón <strong class="text-carbon font-medium">Agregar al pedido</strong> y ajustá las cantidades en tu carrito.
+            </p>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="bg-white border border-borde rounded-2xl p-7 text-center shadow-sm">
+            <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-bosque text-crema font-serif text-xl font-semibold flex items-center justify-center">
+              3
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-carbon mb-2">Confirmá por WhatsApp</h3>
+            <p class="text-sm text-grisSuave leading-relaxed">
+              Tocá el botón para enviarnos tu detalle automáticamente y coordinar retiro o envío.
+            </p>
+          </div>
+        </div>
+
+        <!-- Nota de envíos y retiro -->
+        <div class="mt-8 bg-white border border-borde rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+          <div class="flex items-center gap-3.5 text-center sm:text-left">
+            <div class="w-10 h-10 shrink-0 rounded-full bg-arena flex items-center justify-center text-bosque hidden sm:flex">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-carbon">Retiro y envíos en Bella Vista, Buenos Aires</p>
+              <p class="text-xs sm:text-sm text-grisSuave">Consultanos por zonas de entrega y medios de pago al confirmar tu pedido.</p>
+            </div>
+          </div>
+          <a
+            href="https://wa.me/5491167688605?text=Hola%20Lumen%20Mates!%20Quisiera%20hacer%20una%20consulta%20sobre%20env%C3%ADos%20y%20disponibilidad."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-2 text-sm font-medium text-bosque hover:text-calabaza transition-colors"
+          >
+            Consultar ahora
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer id="contacto" class="bg-bosque text-crema">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-8 border-b border-crema/15 pb-10">
+        
+        <!-- Logo y ubicación -->
+        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <div class="w-20 h-20 bg-crema rounded-full p-1 shadow-md shrink-0" id="footer-logo-container"></div>
+          <div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold tracking-[0.14em] uppercase">Lumen Mates</h3>
+            <p class="text-crema/75 text-sm tracking-[0.18em] uppercase mt-1">Bella Vista, Buenos Aires</p>
+            <p class="text-crema/60 text-xs mt-2">Mates artesanales • Termos • Bombillas • Yerbas</p>
+          </div>
+        </div>
+
+        <!-- Redes y contacto -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+          <a
+            href="https://instagram.com/lumenmates"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-crema/10 hover:bg-crema/20 border border-crema/20 text-crema px-5 py-3 rounded-full text-sm font-medium transition-all"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            @lumenmates
+          </a>
+
+          <a
+            href="https://wa.me/5491167688605?text=Hola%20Lumen%20Mates!%20Me%20gustar%C3%ADa%20hacer%20un%20pedido."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-crema text-bosque hover:bg-arena px-5 py-3 rounded-full text-sm font-semibold shadow-sm transition-all"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.4zM12.07 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 01-1.51-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 012.89 6.98c0 5.44-4.43 9.87-9.9 9.87zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            +54 9 11 6768-8605
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-crema/60">
+        <p>© 2026 Lumen Mates — Bella Vista. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-4">
+          <p>Precios expresados en Pesos Argentinos (ARS).</p>
+          <a href="admin.html" class="text-crema/60 hover:text-crema underline underline-offset-2 transition-colors">Panel admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       DRAWER LATERAL DEL CARRITO / MI PEDIDO
+       ========================================================= -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 bg-carbon/50 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300" onclick="closeCart()"></div>
+
+  <aside
+    id="cart-drawer"
+    aria-label="Mi pedido"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-crema shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Header del drawer -->
+    <div class="px-6 py-5 bg-white border-b border-borde flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-2xl font-semibold text-carbon uppercase tracking-[0.06em]">Mi Pedido</h2>
+        <p id="cart-drawer-count" class="text-xs text-grisSuave mt-0.5">0 artículos seleccionados</p>
+      </div>
+      <button
+        onclick="closeCart()"
+        aria-label="Cerrar carrito"
+        class="p-2 rounded-full text-grisSuave hover:text-carbon hover:bg-arena transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lista de items -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <!-- Se renderiza dinámicamente -->
+    </div>
+
+    <!-- Footer del drawer con subtotal y WhatsApp -->
+    <div id="cart-footer" class="px-6 py-5 bg-white border-t border-borde space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-medium text-grisSuave">Subtotal estimado</span>
+        <span id="cart-subtotal" class="font-serif text-2xl font-bold text-carbon">$ 0</span>
+      </div>
+
+      <button
+        id="whatsapp-checkout-btn"
+        onclick="sendWhatsAppOrder()"
+        class="w-full inline-flex items-center justify-center gap-2.5 bg-bosque hover:bg-bosqueOscuro text-crema px-6 py-3.5 rounded-full text-sm font-semibold shadow-sm hover:shadow transition-all active:scale-[0.98]"
+      >
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 005.82 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.4zM12.07 21.8h-.01a9.86 9.86 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 01-1.51-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 012.89 6.98c0 5.44-4.43 9.87-9.9 9.87zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+        Enviar pedido por WhatsApp
+      </button>
+
+      <button
+        onclick="clearCart()"
+        class="w-full text-xs text-grisSuave hover:text-calabaza py-1 transition-colors"
+      >
+        Vaciar pedido
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MODAL DE DETALLE Y GALERÍA DE PRODUCTO
+       ========================================================= -->
+  <div
+    id="product-modal-backdrop"
+    class="fixed inset-0 z-[60] bg-carbon/60 backdrop-blur-[3px] opacity-0 pointer-events-none transition-opacity duration-300"
+    onclick="closeProductModal()"
+  ></div>
+
+  <div
+    id="product-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Detalle del producto"
+    class="fixed inset-0 z-[61] flex items-center justify-center p-3 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    <div
+      id="product-modal-panel"
+      class="relative w-full max-w-4xl max-h-[92vh] bg-white rounded-2xl shadow-2xl border border-borde overflow-hidden flex flex-col md:flex-row scale-95 transition-transform duration-300"
+    >
+      <button
+        onclick="closeProductModal()"
+        aria-label="Cerrar detalle del producto"
+        class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm border border-borde text-grisSuave hover:text-carbon hover:bg-arena flex items-center justify-center shadow-sm transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Galería de imágenes -->
+      <div class="md:w-[55%] bg-arena/70 flex flex-col border-b md:border-b-0 md:border-r border-borde">
+        <div class="relative flex-1 min-h-[260px] sm:min-h-[340px] md:min-h-[480px] flex items-center justify-center overflow-hidden">
+          <img
+            id="modal-main-img"
+            src=""
+            alt=""
+            onerror="handleModalImgError(this)"
+            class="w-full h-full object-contain transition-opacity duration-200"
+          />
+          <div id="modal-img-fallback" class="hidden w-full h-full flex flex-col items-center justify-center gap-1">
+            <div id="modal-img-fallback-art"></div>
+            <span class="text-[11px] text-grisSuave/80">Imagen no encontrada</span>
+          </div>
+
+          <button
+            id="modal-prev-btn"
+            onclick="changeModalImage(-1)"
+            aria-label="Imagen anterior"
+            class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm border border-borde text-carbon hover:bg-arena flex items-center justify-center shadow-sm transition-all hidden"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            id="modal-next-btn"
+            onclick="changeModalImage(1)"
+            aria-label="Imagen siguiente"
+            class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 backdrop-blur-sm border border-borde text-carbon hover:bg-arena flex items-center justify-center shadow-sm transition-all hidden"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <span
+            id="modal-img-counter"
+            class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm border border-borde/80 text-carbon text-[11px] font-medium px-2.5 py-1 rounded-full hidden"
+          ></span>
+        </div>
+        <div id="modal-thumbs" class="flex gap-2 p-3 overflow-x-auto bg-white/85 border-t border-borde"></div>
+      </div>
+
+      <!-- Información del producto -->
+      <div id="modal-product-info" class="md:w-[45%] p-6 sm:p-8 overflow-y-auto flex flex-col"></div>
+    </div>
+  </div>
+
+  <!-- Toast de notificación -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-carbon text-crema px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 opacity-0 pointer-events-none translate-y-4 transition-all duration-300"
+  >
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Producto agregado al pedido</span>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT (Datos, Render, Filtros y Carrito)
+       ========================================================= -->
+  <script src="catalog-data.js"></script>
+  <script>
+    const WHATSAPP_NUMBER = "5491167688605";
+
+    // Función que genera el Logo Circular SVG fiel a la estética de Lumen Mates
+    function createLogoSVG(uniqueId) {
+      return `
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <defs>
+          <path id="topArc-${uniqueId}" d="M 28,100 A 72,72 0 1,1 172,100" />
+          <path id="bottomArc-${uniqueId}" d="M 20,100 A 80,80 0 0,0 180,100" />
+        </defs>
+        <!-- Fondo blanco marfil -->
+        <circle cx="100" cy="100" r="98" fill="#FFFFFF" stroke="#1F1D1A" stroke-width="2.2" />
+        <!-- Anillo interior fino -->
+        <circle cx="100" cy="100" r="62" fill="none" stroke="#1F1D1A" stroke-width="1.3" />
+
+        <!-- Puntos laterales separadores -->
+        <circle cx="24" cy="100" r="2.8" fill="#3B3732" />
+        <circle cx="176" cy="100" r="2.8" fill="#3B3732" />
+
+        <!-- Texto superior curvado -->
+        <text fill="#1F1D1A" font-family="'Cormorant Garamond', Georgia, serif" font-size="18.5" font-weight="600" letter-spacing="3.5">
+          <textPath href="#topArc-${uniqueId}" startOffset="50%" text-anchor="middle">LUMEN MATES</textPath>
+        </text>
+
+        <!-- Texto inferior curvado -->
+        <text fill="#1F1D1A" font-family="'Cormorant Garamond', Georgia, serif" font-size="17" font-weight="500" letter-spacing="3.8">
+          <textPath href="#bottomArc-${uniqueId}" startOffset="50%" text-anchor="middle">BELLA VISTA</textPath>
+        </text>
+
+        <!-- Ilustración minimalista: Mate, Bombilla, Yerba y Cuchara -->
+        <g stroke="#1F1D1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Recipiente de yerba (atrás) -->
+          <path d="M90 88 C90 80 120 80 120 88 L120 100 C120 108 90 108 90 100 Z" fill="#9C724E"/>
+          <ellipse cx="105" cy="86" rx="14" ry="5" fill="#7D8C5C"/>
+          <!-- Detalle yerba -->
+          <path d="M98 86 Q102 82 106 85 T113 85" fill="none" stroke="#2B3D2F" stroke-width="1.2"/>
+
+          <!-- Cuchara de madera -->
+          <path d="M98 112 L134 102 C137 101 139 104 136 106 L101 117 Z" fill="#D9C3A3"/>
+
+          <!-- Mate calabaza -->
+          <path d="M62 96 C62 122 69 130 82 130 C95 130 102 122 102 96 Z" fill="#7B563A"/>
+          <!-- Virola / boca -->
+          <ellipse cx="82" cy="96" rx="18" ry="5.5" fill="#D9D4CC"/>
+          <ellipse cx="82" cy="96" rx="13" ry="3.4" fill="#5D6B44"/>
+
+          <!-- Bombilla principal (en el mate) -->
+          <path d="M77 96 L70 70" fill="none" stroke="#6E685F" stroke-width="2.4"/>
+          <ellipse cx="69.5" cy="69" rx="2.6" ry="1.8" transform="rotate(-15 69.5 69)" fill="#D9D4CC"/>
+
+          <!-- Bombilla derecha inclinada -->
+          <path d="M116 118 L142 74" fill="none" stroke="#8C8378" stroke-width="2.6"/>
+          <path d="M112 119 C110 123 114 126 118 122 L120 116 Z" fill="#D9D4CC"/>
+          <path d="M140 77 L144 70" fill="none" stroke="#C8A26A" stroke-width="3.2"/>
+        </g>
+      </svg>`;
+    }
+
+    // Ilustraciones SVG minimalistas por categoría (para productos sin foto o fallback)
+    function getCategoryIllustration(category) {
+      if (category === "Mates") {
+        return `
+          <svg viewBox="0 0 120 120" class="w-24 h-24" fill="none" stroke="#1F1D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M36 52 C36 86 45 96 60 96 C75 96 84 86 84 52 Z" fill="#7B563A"/>
+            <ellipse cx="60" cy="52" rx="22" ry="7" fill="#D9D4CC"/>
+            <ellipse cx="60" cy="52" rx="16" ry="4.5" fill="#5D6B44"/>
+            <path d="M55 52 L48 22" stroke="#6E685F" stroke-width="3"/>
+          </svg>`;
+      }
+      if (category === "Termos") {
+        return `
+          <svg viewBox="0 0 120 120" class="w-24 h-24" fill="none" stroke="#1F1D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="42" y="26" width="36" height="72" rx="6" fill="#2B3D2F"/>
+            <rect x="46" y="16" width="28" height="10" rx="3" fill="#D9D4CC"/>
+            <path d="M78 38 L88 38 C90 38 90 40 90 42 L90 66" stroke="#1F1D1A" stroke-width="3"/>
+          </svg>`;
+      }
+      if (category === "Bombillas") {
+        return `
+          <svg viewBox="0 0 120 120" class="w-24 h-24" fill="none" stroke="#1F1D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M38 94 L82 28" stroke="#8C8378" stroke-width="4"/>
+            <ellipse cx="35" cy="96" rx="8" ry="5" transform="rotate(-35 35 96)" fill="#D9D4CC"/>
+            <path d="M78 34 L85 24" stroke="#C8A26A" stroke-width="5"/>
+          </svg>`;
+      }
+      if (category === "Yerbas") {
+        return `
+          <svg viewBox="0 0 120 120" class="w-24 h-24" fill="none" stroke="#1F1D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="34" y="28" width="52" height="68" rx="4" fill="#E8E1D7"/>
+            <rect x="34" y="28" width="52" height="16" rx="2" fill="#2B3D2F"/>
+            <circle cx="60" cy="68" r="14" fill="#7D8C5C"/>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 120 120" class="w-24 h-24" fill="none" stroke="#1F1D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 48 L90 48 L84 94 L36 94 Z" fill="#9C724E"/>
+          <path d="M44 48 C44 30 76 30 76 48" stroke="#1F1D1A" stroke-width="2.5"/>
+        </svg>`;
+    }
+
+    // Catálogo editable desde admin.html (con catálogo original como respaldo)
+    const PRODUCTS = LumenStore.load();
+
+    function getProductActiveVariant(product) {
+      return product.variants
+        ? product.variants.find((v) => v.id === state.selectedVariants[product.id]) || product.variants[0]
+        : null;
+    }
+
+    function getProductImages(product, activeVariant) {
+      const primary = activeVariant && activeVariant.image
+        ? activeVariant.image
+        : product.image;
+      const extra = activeVariant && activeVariant.gallery
+        ? activeVariant.gallery
+        : product.gallery || [];
+      return [...new Set([primary, ...extra].filter(Boolean))];
+    }
+
+    // Estado de la aplicación
+    let state = {
+      selectedCategory: "Todos",
+      searchQuery: "",
+      sortBy: "featured",
+      selectedVariants: { 6: "negro" }, // variante activa por defecto en Termo Media manija 1L
+      cart: [], // [{ key, id, variantId, variantLabel, qty }]
+      modalProductId: null,
+      modalImageIndex: 0,
+    };
+
+    // Cargar carrito desde localStorage si existe
+    try {
+      const saved = localStorage.getItem("lumen_mates_cart");
+      if (saved) state.cart = JSON.parse(saved);
+    } catch (e) {
+      console.warn("No se pudo leer el carrito guardado:", e);
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem("lumen_mates_cart", JSON.stringify(state.cart));
+      } catch (e) {}
+    }
+
+    // Formateo de precio ARS con separador de miles: $ 20.000
+    function formatPrice(amount) {
+      return "$ " + amount.toLocaleString("es-AR");
+    }
+
+    // Seleccionar variante de color en la tarjeta del producto
+    function selectVariant(productId, variantId) {
+      state.selectedVariants[productId] = variantId;
+      renderProducts();
+    }
+
+    // Fallback elegante si una imagen local no se encuentra
+    function handleImgError(imgEl, category) {
+      const wrapper = imgEl.parentElement;
+      imgEl.classList.add("hidden");
+      const fallback = wrapper.querySelector(".svg-fallback");
+      if (fallback) fallback.classList.remove("hidden");
+    }
+
+    // Render de chips de categoría
+    function renderCategoryChips() {
+      const container = document.getElementById("category-chips");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = state.selectedCategory === cat;
+        return `
+          <button
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectCategory('${cat}')"
+            class="whitespace-nowrap px-4 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
+              isActive
+                ? "bg-bosque text-crema border-bosque shadow-sm"
+                : "bg-white text-grisSuave border-borde hover:border-calabaza/60 hover:text-carbon"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    // Obtener productos filtrados y ordenados
+    function getFilteredProducts() {
+      let list = PRODUCTS.filter((p) => {
+        const matchesCat =
+          state.selectedCategory === "Todos" || p.category === state.selectedCategory;
+        const matchesSearch = p.name
+          .toLowerCase()
+          .includes(state.searchQuery.trim().toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      if (state.sortBy === "price-asc") {
+        list.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === "price-desc") {
+        list.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === "name-asc") {
+        list.sort((a, b) => a.name.localeCompare(b.name, "es"));
+      }
+      return list;
+    }
+
+    // Render de tarjetas de productos
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const empty = document.getElementById("empty-state");
+      const countEl = document.getElementById("results-count");
+      const items = getFilteredProducts();
+
+      countEl.textContent = `Mostrando ${items.length} ${items.length === 1 ? "producto" : "productos"}`;
+
+      if (items.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = items
+        .map((p) => {
+          const activeVariant = p.variants
+            ? p.variants.find((v) => v.id === state.selectedVariants[p.id]) || p.variants[0]
+            : null;
+          const imgSrc = activeVariant ? activeVariant.image : p.image;
+          const cartKey = activeVariant ? `${p.id}-${activeVariant.id}` : `${p.id}`;
+          const inCart = state.cart.find((item) => item.key === cartKey || (!item.key && item.id === p.id));
+
+          return `
+            <article class="group bg-white border border-borde rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+              <!-- Contenedor de imagen real o ilustración SVG minimalista -->
+              <div
+                role="button"
+                tabindex="0"
+                aria-label="Ver detalles y fotos de ${p.name}"
+                onclick="openProductModal(${p.id})"
+                onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProductModal(${p.id}); }"
+                class="relative bg-arena/70 h-56 flex items-center justify-center border-b border-borde/60 overflow-hidden cursor-pointer focus:outline-none focus:ring-2 focus:ring-inset focus:ring-calabaza"
+              >
+                ${
+                  imgSrc
+                    ? `
+                      <img
+                        src="${imgSrc}"
+                        alt="${p.name}${activeVariant ? " - " + activeVariant.label : ""}"
+                        onerror="handleImgError(this, '${p.category}')"
+                        class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div class="svg-fallback hidden w-full h-full flex flex-col items-center justify-center gap-1">
+                        ${getCategoryIllustration(p.category)}
+                        <span class="text-[10px] text-grisSuave/80">Imagen no encontrada</span>
+                      </div>
+                    `
+                    : `
+                      <div class="w-full h-full flex flex-col items-center justify-center gap-1">
+                        ${getCategoryIllustration(p.category)}
+                      </div>
+                      <span class="absolute bottom-3 right-3 bg-white/90 backdrop-blur-sm border border-borde/80 text-grisSuave text-[10px] font-medium px-2 py-0.5 rounded-full">
+                        Próximamente foto
+                      </span>
+                    `
+                }
+                <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm border border-borde/80 text-calabaza text-[11px] font-medium px-2.5 py-1 rounded-full">
+                  ${p.category}
+                </span>
+                <span class="absolute bottom-3 right-3 inline-flex items-center gap-1 bg-white/90 backdrop-blur-sm border border-borde/80 text-carbon text-[10px] font-medium px-2.5 py-1 rounded-full opacity-90 group-hover:opacity-100 transition-opacity">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4m12 0h-4m4 0v4m0 8v4h-4m-8 0H4v-4" />
+                  </svg>
+                  ${getProductImages(p, activeVariant).length > 1 ? `Ver ${getProductImages(p, activeVariant).length} fotos` : "Ver detalle"}
+                </span>
+              </div>
+
+              <!-- Información -->
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="mb-3 flex-1">
+                  <h3 class="font-medium text-carbon text-[15px] leading-snug">
+                    ${p.name}
+                  </h3>
+                  ${
+                    p.subtitle
+                      ? `<p class="text-xs text-grisSuave mt-1">${p.subtitle}</p>`
+                      : ""
+                  }
+                  ${
+                    p.variants
+                      ? `
+                        <div class="mt-3">
+                          <p class="text-[11px] text-grisSuave mb-1.5">
+                            Color: <strong class="text-carbon font-medium">${activeVariant.label}</strong>
+                          </p>
+                          <div class="flex flex-wrap gap-1.5">
+                            ${p.variants
+                              .map(
+                                (v) => `
+                                <button
+                                  type="button"
+                                  onclick="selectVariant(${p.id}, '${v.id}')"
+                                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border transition-all ${
+                                    v.id === activeVariant.id
+                                      ? "bg-bosque text-crema border-bosque shadow-sm"
+                                      : "bg-crema/70 text-carbon border-borde hover:border-calabaza"
+                                  }"
+                                >
+                                  <span class="w-2.5 h-2.5 rounded-full border border-black/15" style="background-color: ${v.color};"></span>
+                                  ${v.shortLabel}
+                                </button>
+                              `
+                              )
+                              .join("")}
+                          </div>
+                        </div>
+                      `
+                      : ""
+                  }
+                </div>
+
+                <div class="flex items-end justify-between gap-2 mb-4">
+                  <span class="font-serif text-2xl font-bold text-carbon tracking-tight">
+                    ${formatPrice(p.price)}
+                  </span>
+                  <span class="text-[11px] text-grisSuave uppercase tracking-wider">ARS</span>
+                </div>
+
+                <button
+                  onclick="addToCart(${p.id})"
+                  class="w-full inline-flex items-center justify-center gap-2 ${
+                    inCart
+                      ? "bg-calabaza hover:bg-calabaza/90 text-crema"
+                      : "bg-bosque hover:bg-bosqueOscuro text-crema"
+                  } py-2.5 px-4 rounded-xl text-sm font-medium transition-all active:scale-[0.98]"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  ${inCart ? `Agregar otro (${inCart.qty} en pedido)` : "Agregar al pedido"}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    // Acciones de filtrado
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderCategoryChips();
+      renderProducts();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById("search-input");
+      input.value = "";
+      state.searchQuery = "";
+      document.getElementById("clear-search-btn").classList.add("hidden");
+      renderProducts();
+      input.focus();
+    }
+
+    function resetFilters() {
+      state.selectedCategory = "Todos";
+      state.searchQuery = "";
+      state.sortBy = "featured";
+      document.getElementById("search-input").value = "";
+      document.getElementById("sort-select").value = "featured";
+      document.getElementById("clear-search-btn").classList.add("hidden");
+      renderCategoryChips();
+      renderProducts();
+    }
+
+    // Funciones del carrito
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const activeVariant = product.variants
+        ? product.variants.find((v) => v.id === state.selectedVariants[productId]) || product.variants[0]
+        : null;
+
+      const cartKey = activeVariant ? `${product.id}-${activeVariant.id}` : `${product.id}`;
+      const existing = state.cart.find((item) => item.key === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          key: cartKey,
+          id: product.id,
+          variantId: activeVariant ? activeVariant.id : null,
+          variantLabel: activeVariant ? activeVariant.label : null,
+          qty: 1,
+        });
+      }
+      saveCart();
+      updateCartUI();
+      renderProducts();
+      if (state.modalProductId === productId) renderProductModal();
+
+      const label = activeVariant ? `${product.name} (${activeVariant.shortLabel})` : product.name;
+      showToast(`"${label}" sumado al pedido`);
+    }
+
+    function updateQty(cartKey, delta) {
+      const item = state.cart.find((i) => i.key === cartKey);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter((i) => i.key !== cartKey);
+      }
+      saveCart();
+      updateCartUI();
+      renderProducts();
+    }
+
+    function removeFromCart(cartKey) {
+      state.cart = state.cart.filter((i) => i.key !== cartKey);
+      saveCart();
+      updateCartUI();
+      renderProducts();
+    }
+
+    function clearCart() {
+      if (state.cart.length === 0) return;
+      state.cart = [];
+      saveCart();
+      updateCartUI();
+      renderProducts();
+      showToast("Se vació tu pedido");
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const badge = document.getElementById("cart-badge");
+      badge.textContent = totalItems;
+
+      // Animación suave en el badge
+      badge.classList.add("scale-125");
+      setTimeout(() => badge.classList.remove("scale-125"), 180);
+
+      document.getElementById("cart-drawer-count").textContent =
+        `${totalItems} ${totalItems === 1 ? "artículo seleccionado" : "artículos seleccionados"}`;
+
+      const container = document.getElementById("cart-items-container");
+      const footer = document.getElementById("cart-footer");
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="w-16 h-16 rounded-full bg-arena flex items-center justify-center text-calabaza mb-4">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-carbon mb-1">Tu pedido está vacío</h3>
+            <p class="text-sm text-grisSuave mb-6">Elegí mates, termos o accesorios del catálogo para empezar.</p>
+            <button
+              onclick="closeCart()"
+              class="bg-bosque text-crema px-6 py-2.5 rounded-full text-sm font-medium hover:bg-bosqueOscuro transition-colors"
+            >
+              Explorar catálogo
+            </button>
+          </div>
+        `;
+        footer.classList.add("hidden");
+        return;
+      }
+
+      footer.classList.remove("hidden");
+
+      let subtotal = 0;
+      container.innerHTML = state.cart
+        .filter((item) => PRODUCTS.some((prod) => prod.id === item.id))
+        .map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          const lineTotal = p.price * item.qty;
+          subtotal += lineTotal;
+          const variantObj = p.variants && item.variantId
+            ? p.variants.find((v) => v.id === item.variantId)
+            : null;
+          const thumbSrc = variantObj ? variantObj.image : p.image;
+          const safeKey = item.key || `${p.id}`;
+
+          return `
+            <div class="bg-white border border-borde rounded-2xl p-4 flex items-center gap-3.5 shadow-sm">
+              <div class="w-14 h-14 rounded-xl bg-arena flex items-center justify-center shrink-0 overflow-hidden">
+                ${
+                  thumbSrc
+                    ? `<img src="${thumbSrc}" alt="${p.name}" onerror="this.style.display='none'" class="w-full h-full object-cover" />`
+                    : `<div class="p-1 w-full h-full flex items-center justify-center">${getCategoryIllustration(p.category)}</div>`
+                }
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="text-sm font-medium text-carbon truncate" title="${p.name}">${p.name}</h4>
+                ${
+                  item.variantLabel
+                    ? `<p class="text-[11px] text-calabaza font-medium mt-0.5">${item.variantLabel}</p>`
+                    : ""
+                }
+                <p class="text-xs text-grisSuave mt-0.5">${formatPrice(p.price)} c/u</p>
+
+                <div class="flex items-center justify-between mt-2.5">
+                  <!-- Controles de cantidad -->
+                  <div class="inline-flex items-center border border-borde rounded-lg bg-crema/60">
+                    <button
+                      onclick="updateQty('${safeKey}', -1)"
+                      aria-label="Restar uno"
+                      class="w-7 h-7 flex items-center justify-center text-carbon hover:bg-arena rounded-l-lg transition-colors"
+                    >−</button>
+                    <span class="w-8 text-center text-xs font-semibold text-carbon">${item.qty}</span>
+                    <button
+                      onclick="updateQty('${safeKey}', 1)"
+                      aria-label="Sumar uno"
+                      class="w-7 h-7 flex items-center justify-center text-carbon hover:bg-arena rounded-r-lg transition-colors"
+                    >+</button>
+                  </div>
+
+                  <span class="font-semibold text-sm text-carbon">${formatPrice(lineTotal)}</span>
+                </div>
+              </div>
+
+              <!-- Eliminar -->
+              <button
+                onclick="removeFromCart('${safeKey}')"
+                aria-label="Eliminar producto"
+                class="self-start p-1 text-grisSuave/70 hover:text-red-600 transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+
+      document.getElementById("cart-subtotal").textContent = formatPrice(subtotal);
+    }
+
+    // Abrir / Cerrar Drawer
+    function openCart() {
+      document.getElementById("cart-backdrop").classList.remove("opacity-0", "pointer-events-none");
+      document.getElementById("cart-drawer").classList.remove("translate-x-full");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeCart() {
+      document.getElementById("cart-backdrop").classList.add("opacity-0", "pointer-events-none");
+      document.getElementById("cart-drawer").classList.add("translate-x-full");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    // Enviar pedido por WhatsApp
+    function sendWhatsAppOrder() {
+      if (state.cart.length === 0) return;
+
+      let subtotal = 0;
+      const lines = state.cart
+        .filter((item) => PRODUCTS.some((prod) => prod.id === item.id))
+        .map((item) => {
+          const p = PRODUCTS.find((prod) => prod.id === item.id);
+          const lineTotal = p.price * item.qty;
+          subtotal += lineTotal;
+          const variantText = item.variantLabel ? ` [${item.variantLabel}]` : "";
+          return `• ${item.qty}x ${p.name}${variantText} — ${formatPrice(lineTotal)}`;
+        });
+
+      const message = [
+        "Hola *Lumen Mates*! Quisiera realizar el siguiente pedido:",
+        "",
+        ...lines,
+        "",
+        `*Total estimado:* ${formatPrice(subtotal)}`,
+        "",
+        "¿Me confirmás stock y cómo coordinamos retiro/envío en Bella Vista? ¡Gracias!",
+      ].join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // Toast notification
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("opacity-0", "pointer-events-none", "translate-y-4");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "pointer-events-none", "translate-y-4");
+      }, 2400);
+    }
+
+    // Modal de detalle y galería de fotos
+    function openProductModal(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+      state.modalProductId = productId;
+      state.modalImageIndex = 0;
+      renderProductModal();
+      document.getElementById("product-modal-backdrop").classList.remove("opacity-0", "pointer-events-none");
+      document.getElementById("product-modal").classList.remove("opacity-0", "pointer-events-none");
+      document.getElementById("product-modal-panel").classList.remove("scale-95");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeProductModal() {
+      state.modalProductId = null;
+      document.getElementById("product-modal-backdrop").classList.add("opacity-0", "pointer-events-none");
+      document.getElementById("product-modal").classList.add("opacity-0", "pointer-events-none");
+      document.getElementById("product-modal-panel").classList.add("scale-95");
+      if (document.getElementById("cart-backdrop").classList.contains("pointer-events-none")) {
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+
+    function getModalImages() {
+      const product = PRODUCTS.find((p) => p.id === state.modalProductId);
+      return product ? getProductImages(product, getProductActiveVariant(product)) : [];
+    }
+
+    function renderProductModal() {
+      const product = PRODUCTS.find((p) => p.id === state.modalProductId);
+      if (!product) return;
+      const activeVariant = getProductActiveVariant(product);
+      const images = getProductImages(product, activeVariant);
+      if (state.modalImageIndex >= images.length) state.modalImageIndex = 0;
+      renderModalImage();
+      renderModalThumbs(images);
+      renderModalInfo(product, activeVariant, images.length);
+    }
+
+    function renderModalImage() {
+      const images = getModalImages();
+      const product = PRODUCTS.find((p) => p.id === state.modalProductId);
+      if (!product) return;
+      const img = document.getElementById("modal-main-img");
+      const fallback = document.getElementById("modal-img-fallback");
+      const src = images[state.modalImageIndex] || "";
+      if (!src) {
+        img.classList.add("hidden");
+        document.getElementById("modal-img-fallback-art").innerHTML = getCategoryIllustration(product.category);
+        fallback.querySelector("span").textContent = "Foto próximamente";
+        fallback.classList.remove("hidden");
+      } else {
+        fallback.classList.add("hidden");
+        img.classList.remove("hidden");
+        img.src = src;
+        img.alt = `${product.name}${images.length > 1 ? ` — foto ${state.modalImageIndex + 1}` : ""}`;
+      }
+
+      const multiple = images.length > 1;
+      document.getElementById("modal-prev-btn").classList.toggle("hidden", !multiple);
+      document.getElementById("modal-next-btn").classList.toggle("hidden", !multiple);
+      const counter = document.getElementById("modal-img-counter");
+      counter.classList.toggle("hidden", !multiple);
+      if (multiple) counter.textContent = `${state.modalImageIndex + 1} / ${images.length}`;
+    }
+
+    function handleModalImgError(imgEl) {
+      const product = PRODUCTS.find((p) => p.id === state.modalProductId);
+      if (!product) return;
+      imgEl.classList.add("hidden");
+      document.getElementById("modal-img-fallback-art").innerHTML = getCategoryIllustration(product.category);
+      document.getElementById("modal-img-fallback").classList.remove("hidden");
+    }
+
+    function renderModalThumbs(images) {
+      const container = document.getElementById("modal-thumbs");
+      if (images.length < 2) {
+        container.innerHTML = "";
+        container.classList.add("hidden");
+        return;
+      }
+      container.classList.remove("hidden");
+      const product = PRODUCTS.find((p) => p.id === state.modalProductId);
+      container.innerHTML = images
+        .map(
+          (src, i) => `
+            <button
+              type="button"
+              onclick="setModalImage(${i})"
+              aria-label="Ver foto ${i + 1} de ${product.name}"
+              class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 bg-arena transition-all ${
+                i === state.modalImageIndex ? "border-calabaza shadow-sm" : "border-transparent hover:border-borde"
+              }"
+            >
+              <img src="${src}" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+            </button>
+          `
+        )
+        .join("");
+    }
+
+    function renderModalInfo(product, activeVariant, imageCount) {
+      const cartKey = activeVariant ? `${product.id}-${activeVariant.id}` : `${product.id}`;
+      const inCart = state.cart.find((item) => item.key === cartKey || (!item.key && item.id === product.id));
+      document.getElementById("modal-product-info").innerHTML = `
+        <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-calabaza">${product.category}</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-carbon leading-tight mt-2">${product.name}</h2>
+        ${product.subtitle ? `<p class="text-sm text-calabaza mt-1.5 font-medium">${product.subtitle}</p>` : ""}
+        <p class="text-sm text-grisSuave leading-relaxed mt-4">${product.description || ""}</p>
+        ${
+          product.variants
+            ? `
+              <div class="mt-6">
+                <p class="text-xs font-medium text-grisSuave mb-2">Color: <strong class="text-carbon">${activeVariant.label}</strong></p>
+                <div class="flex flex-wrap gap-2">
+                  ${product.variants
+                    .map(
+                      (v) => `
+                        <button
+                          type="button"
+                          onclick="selectModalVariant(${product.id}, '${v.id}')"
+                          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                            v.id === activeVariant.id
+                              ? "bg-bosque text-crema border-bosque shadow-sm"
+                              : "bg-crema/70 text-carbon border-borde hover:border-calabaza"
+                          }"
+                        >
+                          <span class="w-3 h-3 rounded-full border border-black/15" style="background-color: ${v.color};"></span>
+                          ${v.shortLabel}
+                        </button>
+                      `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            `
+            : ""
+        }
+        <div class="mt-6 pt-5 border-t border-borde flex items-end justify-between gap-2">
+          <span class="font-serif text-3xl font-bold text-carbon tracking-tight">${formatPrice(product.price)}</span>
+          <span class="text-[11px] text-grisSuave uppercase tracking-wider">ARS</span>
+        </div>
+        <p class="text-[11px] text-grisSuave mt-1">${
+          imageCount > 1
+            ? `${imageCount} fotos disponibles · tocá las miniaturas o las flechas`
+            : "Foto del producto"
+        }</p>
+        <button
+          onclick="addToCart(${product.id})"
+          class="mt-6 w-full inline-flex items-center justify-center gap-2 ${
+            inCart ? "bg-calabaza hover:bg-calabaza/90" : "bg-bosque hover:bg-bosqueOscuro"
+          } text-crema py-3 px-5 rounded-xl text-sm font-medium transition-all active:scale-[0.98]"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          ${inCart ? `Agregar otro (${inCart.qty} en pedido)` : "Agregar al pedido"}
+        </button>
+      `;
+    }
+
+    function setModalImage(index) {
+      const images = getModalImages();
+      if (!images.length) return;
+      state.modalImageIndex = (index + images.length) % images.length;
+      renderModalImage();
+      renderModalThumbs(images);
+    }
+
+    function changeModalImage(delta) {
+      setModalImage(state.modalImageIndex + delta);
+    }
+
+    function selectModalVariant(productId, variantId) {
+      state.selectedVariants[productId] = variantId;
+      state.modalImageIndex = 0;
+      renderProducts();
+      renderProductModal();
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener("DOMContentLoaded", () => {
+      // Insertar logos SVG con IDs únicos para evitar colisión en textPath
+      document.getElementById("nav-logo-container").innerHTML = createLogoSVG("nav");
+      document.getElementById("hero-logo-container").innerHTML = createLogoSVG("hero");
+      document.getElementById("footer-logo-container").innerHTML = createLogoSVG("footer");
+
+      // Listeners de búsqueda y ordenamiento
+      const searchInput = document.getElementById("search-input");
+      const clearBtn = document.getElementById("clear-search-btn");
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        clearBtn.classList.toggle("hidden", !state.searchQuery);
+        renderProducts();
+      });
+
+      document.getElementById("sort-select").addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+
+      // Navegación del modal y cierre con Escape
+      document.addEventListener("keydown", (e) => {
+        if (state.modalProductId) {
+          if (e.key === "Escape") closeProductModal();
+          else if (e.key === "ArrowLeft") changeModalImage(-1);
+          else if (e.key === "ArrowRight") changeModalImage(1);
+        } else if (e.key === "Escape") {
+          closeCart();
+        }
+      });
+
+      renderCategoryChips();
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
